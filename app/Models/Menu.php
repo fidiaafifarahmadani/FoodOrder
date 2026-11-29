@@ -1,0 +1,34 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+class Menu extends Model
+{
+    protected $fillable = [
+        'kategori_id',
+        'nama',
+        'deskripsi',
+        'harga',
+        'gambar',
+        'tersedia',
+    ];
+
+    protected $casts = [
+        'harga' => 'decimal:2',
+        'tersedia' => 'boolean',
+    ];
+
+    public function category(): BelongsTo
+    {
+        return $this->belongsTo(Category::class, 'kategori_id');
+    }
+
+    public function orderDetails(): HasMany
+    {
+        return $this->hasMany(OrderDetail::class, 'id_menu', 'id');
+    }
+}
